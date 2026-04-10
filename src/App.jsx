@@ -55,16 +55,19 @@ function App() {
             border: '1px solid #444',
             pointerEvents: 'auto' // Re-enable pointer events for controls
         }}>
-            <h1 style={{ margin: '0 0 5px 0', fontSize: '2em', textTransform: 'uppercase', letterSpacing: '2px' }}>
-                {displayText}
-            </h1>
-            <p style={{ margin: '0 0 15px 0', color: '#aaa', fontSize: '0.9em' }}>
-                {subText}
-            </p>
+            <div aria-live="polite" aria-atomic="true">
+                <h1 style={{ margin: '0 0 5px 0', fontSize: '2em', textTransform: 'uppercase', letterSpacing: '2px' }}>
+                    {displayText}
+                </h1>
+                <p style={{ margin: '0 0 15px 0', color: '#aaa', fontSize: '0.9em' }}>
+                    {subText}
+                </p>
+            </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                <label style={{ fontSize: '0.8em', color: '#ccc' }}>Orbit Speed: {speed.toFixed(1)}x</label>
+                <label htmlFor="speed-control" style={{ fontSize: '0.8em', color: '#ccc' }}>Orbit Speed: {speed.toFixed(1)}x</label>
                 <input
+                    id="speed-control"
                     type="range"
                     min="0"
                     max="5"
