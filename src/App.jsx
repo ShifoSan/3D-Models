@@ -1,10 +1,21 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import SolarSystem from './SolarSystem';
 
 function App() {
   const [hoveredPlanet, setHoveredPlanet] = useState(null);
   const [selectedPlanet, setSelectedPlanet] = useState(null);
   const [speed, setSpeed] = useState(1);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && selectedPlanet) {
+        setSelectedPlanet(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedPlanet]);
+
 
   // Determine what name to show:
   // 1. If a planet is selected, show that.
@@ -81,6 +92,9 @@ function App() {
             {selectedPlanet && (
                  <button
                     onClick={handleReset}
+                    aria-label="Unlock view"
+                    title="Press Escape to unlock"
+                    aria-keyshortcuts="Escape"
                     style={{
                         marginTop: '15px',
                         background: 'transparent',
@@ -93,7 +107,7 @@ function App() {
                         width: '100%'
                     }}
                  >
-                     UNLOCK VIEW
+                     UNLOCK VIEW <span aria-hidden="true" style={{ opacity: 0.7, fontSize: '0.9em', marginLeft: '5px' }}>(ESC)</span>
                  </button>
             )}
         </div>
