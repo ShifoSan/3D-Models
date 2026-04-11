@@ -1,3 +1,3 @@
-## 2024-04-10 - Dynamic Text Accessibility in 3D Scenes
-**Learning:** When displaying dynamic textual overlays derived from interactions in a 3D canvas (e.g., hovering or selecting 3D planets), screen readers fail to automatically detect and announce these changes unless explicitly instructed. Wrapping the dynamic text container (`<h1>` and `<p>`) with `aria-live="polite"` and `aria-atomic="true"` solves this, ensuring state changes are seamlessly conveyed to assistive technologies. Additionally, inputs like `<input type="range">` must always have explicitly associated `<label>` tags using `htmlFor` and `id`.
-**Action:** Always wrap dynamically changing text driven by canvas/WebGL interactions in `aria-live` regions and verify form element associations.
+## 2024-05-24 - Accessibility and Visual Cues for Global Shortcuts
+**Learning:** Adding a global keyboard shortcut (like Escape) significantly improves usability for power users, but screen reader and visual users are often unaware of them. Adding a clear `aria-keyshortcuts` property and a visible `(ESC)` hint to the associated button bridges the gap.
+**Action:** When adding keyboard shortcuts that perform actions tied to UI buttons, ensure the button visually indicates the shortcut and includes appropriate ARIA properties to communicate it to assistive technologies.
