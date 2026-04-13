@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import SolarSystem from './SolarSystem';
 
 function App() {
@@ -32,12 +32,22 @@ function App() {
   };
 
   const handleReset = (e) => {
-      e.stopPropagation();
+      e?.stopPropagation();
       setSelectedPlanet(null);
   }
 
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        handleReset();
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   return (
-    <div style={{ width: '100vw', height: '100vh', position: 'relative' }}>
+    <div style={{ width: '100vw', height: '100vh', position: 'relative', cursor: hoveredPlanet ? 'pointer' : 'default' }}>
       {/* UI Overlay */}
       <div style={{
         position: 'absolute',
@@ -81,6 +91,8 @@ function App() {
             {selectedPlanet && (
                  <button
                     onClick={handleReset}
+                    aria-keyshortcuts="Escape"
+                    title="Unlock View (Escape)"
                     style={{
                         marginTop: '15px',
                         background: 'transparent',
@@ -93,7 +105,7 @@ function App() {
                         width: '100%'
                     }}
                  >
-                     UNLOCK VIEW
+                     UNLOCK VIEW (Esc)
                  </button>
             )}
         </div>
