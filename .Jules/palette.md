@@ -1,3 +1,7 @@
 ## 2024-04-10 - Dynamic Text Accessibility in 3D Scenes
 **Learning:** When displaying dynamic textual overlays derived from interactions in a 3D canvas (e.g., hovering or selecting 3D planets), screen readers fail to automatically detect and announce these changes unless explicitly instructed. Wrapping the dynamic text container (`<h1>` and `<p>`) with `aria-live="polite"` and `aria-atomic="true"` solves this, ensuring state changes are seamlessly conveyed to assistive technologies. Additionally, inputs like `<input type="range">` must always have explicitly associated `<label>` tags using `htmlFor` and `id`.
 **Action:** Always wrap dynamically changing text driven by canvas/WebGL interactions in `aria-live` regions and verify form element associations.
+
+## 2026-04-13 - 3D Interface Affordances
+**Learning:** Users often lack affordances when navigating 3D Canvas elements. Elements that are interactive (like 3D planets) do not natively provide visual or keyboard feedback standard in 2D HTML/CSS interfaces. Adding `cursor: pointer` on hover, and an `Escape` keybinding to exit focused states, bridges the mental model gap between 2D UI expectations and 3D interactions.
+**Action:** Always ensure that interactive elements within a 3D Canvas context bubble up state changes to the parent container to apply standard CSS affordances like `cursor: pointer`, and implement common UI patterns like `Escape` to dismiss overlay or focused views.
