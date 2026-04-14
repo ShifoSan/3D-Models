@@ -1,6 +1,6 @@
-import React, { useRef, useState, useMemo } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { OrbitControls, CameraControls, Stars } from '@react-three/drei';
+import React, { useRef, useMemo } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { CameraControls, Stars } from '@react-three/drei';
 import * as THREE from 'three';
 
 // Planet Data (Scenic/Relative Scale)
@@ -52,7 +52,7 @@ function Planet({ planet, speedMultiplier, onPlanetClick, onPlanetHover, onPlane
           ref={meshRef}
           onClick={handleClick}
           onPointerOver={(e) => { e.stopPropagation(); onPlanetHover(planet); }}
-          onPointerOut={(e) => { onPlanetOut(); }}
+          onPointerOut={() => { onPlanetOut(); }}
         >
           <sphereGeometry args={[planet.size, 32, 32]} />
           <meshStandardMaterial
@@ -101,7 +101,6 @@ function Scene({ selectedPlanetName, speedMultiplier, onPlanetClick, onPlanetHov
         // If the planet moves away, the user can pan/orbit.
 
         // Better yet: Just move camera close to the planet.
-        const offset = planet.size * 3.5;
         // We can use fitToSphere?
         cameraControlsRef.current.fitToSphere(meshRef.current, true);
     }

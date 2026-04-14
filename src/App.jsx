@@ -31,10 +31,23 @@ function App() {
     }
   };
 
+  const handleHoverChange = (planet) => {
+    setHoveredPlanet(planet);
+    document.body.style.cursor = planet ? 'pointer' : 'auto';
+  };
+
   const handleReset = (e) => {
-      e.stopPropagation();
+      if (e) e.stopPropagation();
       setSelectedPlanet(null);
   }
+
+  React.useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') handleReset();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   return (
     <div style={{ width: '100vw', height: '100vh', position: 'relative' }}>
@@ -81,6 +94,10 @@ function App() {
             {selectedPlanet && (
                  <button
                     onClick={handleReset}
+                    aria-label="Unlock camera view (Escape)"
+                    title="Press Escape to unlock view"
+                    onMouseEnter={(e) => e.target.style.backgroundColor = 'rgba(255,255,255,0.1)'}
+                    onMouseLeave={(e) => e.target.style.backgroundColor = 'transparent'}
                     style={{
                         marginTop: '15px',
                         background: 'transparent',
@@ -90,10 +107,11 @@ function App() {
                         cursor: 'pointer',
                         fontFamily: 'inherit',
                         fontSize: '0.8em',
-                        width: '100%'
+                        width: '100%',
+                        transition: 'background-color 0.2s'
                     }}
                  >
-                     UNLOCK VIEW
+                     UNLOCK VIEW <span style={{ opacity: 0.6, fontSize: '0.9em', marginLeft: '4px' }}>(Esc)</span>
                  </button>
             )}
         </div>
@@ -102,7 +120,7 @@ function App() {
       <SolarSystem
         speedMultiplier={speed}
         selectedPlanetName={selectedPlanet?.name}
-        onHoverChange={setHoveredPlanet}
+        onHoverChange={handleHoverChange}
         onSelectionChange={handleSelection}
       />
     </div>
