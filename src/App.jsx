@@ -1,7 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import SolarSystem from './SolarSystem';
 
 function App() {
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSelectedPlanet(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
   const [hoveredPlanet, setHoveredPlanet] = useState(null);
   const [selectedPlanet, setSelectedPlanet] = useState(null);
   const [speed, setSpeed] = useState(1);
@@ -81,6 +90,7 @@ function App() {
             {selectedPlanet && (
                  <button
                     onClick={handleReset}
+                    aria-label="Unlock view (Escape)"
                     style={{
                         marginTop: '15px',
                         background: 'transparent',
@@ -93,7 +103,7 @@ function App() {
                         width: '100%'
                     }}
                  >
-                     UNLOCK VIEW
+                     UNLOCK VIEW (Esc)
                  </button>
             )}
         </div>
