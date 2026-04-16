@@ -1,8 +1,24 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import SolarSystem from './SolarSystem';
 
 function App() {
   const [hoveredPlanet, setHoveredPlanet] = useState(null);
+  const [isBtnHovered, setIsBtnHovered] = useState(false);
+  const [isBtnFocused, setIsBtnFocused] = useState(false);
+
+  useEffect(() => {
+    document.body.style.cursor = hoveredPlanet ? 'pointer' : 'auto';
+  }, [hoveredPlanet]);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSelectedPlanet(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
   const [selectedPlanet, setSelectedPlanet] = useState(null);
   const [speed, setSpeed] = useState(1);
 
@@ -81,19 +97,27 @@ function App() {
             {selectedPlanet && (
                  <button
                     onClick={handleReset}
+                    onMouseEnter={() => setIsBtnHovered(true)}
+                    onMouseLeave={() => setIsBtnHovered(false)}
+                    onFocus={() => setIsBtnFocused(true)}
+                    onBlur={() => setIsBtnFocused(false)}
+                    aria-label="Unlock view (Escape)"
                     style={{
                         marginTop: '15px',
-                        background: 'transparent',
+                        background: isBtnHovered ? 'rgba(255,255,255,0.2)' : 'transparent',
                         border: '1px solid white',
                         color: 'white',
                         padding: '5px 10px',
                         cursor: 'pointer',
                         fontFamily: 'inherit',
                         fontSize: '0.8em',
-                        width: '100%'
+                        width: '100%',
+                        outline: isBtnFocused ? '2px solid white' : 'none',
+                        outlineOffset: '2px',
+                        transition: 'background 0.2s'
                     }}
                  >
-                     UNLOCK VIEW
+                     UNLOCK VIEW (Esc)
                  </button>
             )}
         </div>
