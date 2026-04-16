@@ -1,3 +1,7 @@
 ## 2024-04-10 - Dynamic Text Accessibility in 3D Scenes
 **Learning:** When displaying dynamic textual overlays derived from interactions in a 3D canvas (e.g., hovering or selecting 3D planets), screen readers fail to automatically detect and announce these changes unless explicitly instructed. Wrapping the dynamic text container (`<h1>` and `<p>`) with `aria-live="polite"` and `aria-atomic="true"` solves this, ensuring state changes are seamlessly conveyed to assistive technologies. Additionally, inputs like `<input type="range">` must always have explicitly associated `<label>` tags using `htmlFor` and `id`.
 **Action:** Always wrap dynamically changing text driven by canvas/WebGL interactions in `aria-live` regions and verify form element associations.
+
+## 2026-04-16 - Keyboard Shortcuts for Canvas Navigation
+**Learning:** Users navigating 3D web applications often get stuck in 'locked' views because they instinctively hit the 'Escape' key to back out, which is not natively supported by standard buttons or WebGL canvases. Explicitly mapping the 'Escape' key to unlock views and appending keyboard shortcut hints (like '(Esc)') directly to corresponding UI button labels dramatically improves discoverability and accessibility.
+**Action:** Whenever introducing a 'lock' or 'focus' state on a 3D object, always implement a global 'Escape' key listener to reset the view and visually hint at the shortcut in the UI.
