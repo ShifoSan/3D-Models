@@ -1,3 +1,7 @@
 ## 2024-04-10 - Dynamic Text Accessibility in 3D Scenes
 **Learning:** When displaying dynamic textual overlays derived from interactions in a 3D canvas (e.g., hovering or selecting 3D planets), screen readers fail to automatically detect and announce these changes unless explicitly instructed. Wrapping the dynamic text container (`<h1>` and `<p>`) with `aria-live="polite"` and `aria-atomic="true"` solves this, ensuring state changes are seamlessly conveyed to assistive technologies. Additionally, inputs like `<input type="range">` must always have explicitly associated `<label>` tags using `htmlFor` and `id`.
 **Action:** Always wrap dynamically changing text driven by canvas/WebGL interactions in `aria-live` regions and verify form element associations.
+
+## 2026-04-19 - 3D Object Interaction Cursors
+**Learning:** React Three Fiber (r3f) meshes don't automatically trigger standard web browser pointer changes like `cursor: pointer` on hover, which can leave users unsure if a 3D object is interactive. To solve this without side-effects, bubble the `onPointerOver`/`onPointerOut` state up from the 3D scene components to a standard 2D parent container (like the app root div), and dynamically apply the CSS cursor style there based on the hovered state.
+**Action:** Always map 3D hover states to the closest parent HTML element's cursor property to maintain native web interaction expectations.
